@@ -4,19 +4,32 @@
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const menuButton = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.main-nav');
+  const megaMenu = document.querySelector('.mega-menu');
+  const megaClose = document.querySelector('.mega-menu-close');
+  const submenuButtons = [...document.querySelectorAll('[data-submenu-toggle]')];
 
-  if (menuButton && nav) {
-    menuButton.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      menuButton.setAttribute('aria-expanded', String(open));
-      menuButton.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
-      menuButton.textContent = open ? '×' : '☰';
-    });
-    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      nav.classList.remove('open');
-      menuButton.setAttribute('aria-expanded', 'false');
-      menuButton.setAttribute('aria-label', 'Ouvrir le menu');
-      menuButton.textContent = '☰';
+  function setMegaMenu(open) {
+    if (!megaMenu || !menuButton) return;
+    megaMenu.classList.toggle('is-open', open);
+    megaMenu.setAttribute('aria-hidden', String(!open));
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    menuButton.textContent = open ? '×' : '☰';
+    document.body.classList.toggle('menu-open', open);
+  }
+  if (menuButton && megaMenu) menuButton.addEventListener('click', () => setMegaMenu(!megaMenu.classList.contains('is-open')));
+  if (megaClose) megaClose.addEventListener('click', () => setMegaMenu(false));
+  if (megaMenu) {
+    megaMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMegaMenu(false)));
+    submenuButtons.forEach(button => button.addEventListener('click', () => {
+      const parent = button.closest('.mega-menu-parent');
+      const open = !parent.classList.contains('is-expanded');
+      document.querySelectorAll('.mega-menu-parent.is-expanded').forEach(item => {
+        item.classList.remove('is-expanded');
+        item.querySelector('[data-submenu-toggle]')?.setAttribute('aria-expanded', 'false');
+      });
+      parent.classList.toggle('is-expanded', open);
+      button.setAttribute('aria-expanded', String(open));
     }));
   }
 
@@ -96,12 +109,8 @@
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       toggleAssistant(false);
-      if (nav && menuButton) {
-        nav.classList.remove('open');
-        menuButton.setAttribute('aria-expanded', 'false');
-        menuButton.setAttribute('aria-label', 'Ouvrir le menu');
-        menuButton.textContent = '☰';
-      }
+      if (megaMenu && megaMenu.classList.contains('is-open')) setMegaMenu(false);
+      if (nav) nav.classList.remove('open');
     }
   });
 
