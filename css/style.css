@@ -393,3 +393,26 @@ body.menu-open{overflow:hidden}
 .entity-contact-table td a:hover{color:#a17e45;text-decoration:underline}
 .contact-unlisted{font-size:10px;color:#81818b;font-style:italic}
 @media(max-width:760px){.entity-contact-card{grid-template-columns:1fr}.entity-contact-photo{min-height:230px;max-height:280px}.entity-contact-content{padding:22px 16px}.entity-contact-content h3{font-size:23px}}
+
+
+/* UCAO NEXT — couche motion premium, légère et accessible */
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Révélation progressive des sections et des médias */
+.motion-section{opacity:0;transform:translate3d(0,24px,0);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}
+.motion-section.is-visible{opacity:1;transform:none}
+.motion-media{overflow:hidden;position:relative}
+.motion-media img,.motion-media video{transform:scale(1.035);transition:transform 1.15s cubic-bezier(.2,.7,.2,1),filter .8s ease;will-change:transform}
+.motion-media.is-visible img,.motion-media.is-visible video{transform:scale(1);filter:saturate(1.02)}
+/* Micro-réponses cohérentes */
+.site-header a,.site-header button,.btn,.button,.cta,.programme-card,.service-card,.news-card,.faculty-card{transition:color .25s ease,background-color .25s ease,border-color .25s ease,box-shadow .35s ease,transform .35s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover) and (pointer:fine){
+  .programme-card:hover,.service-card:hover,.news-card:hover,.faculty-card:hover{transform:translateY(-5px);box-shadow:0 22px 55px rgba(16,29,53,.11)}
+  a:not(.brand):not(.mega-menu-link){text-underline-offset:4px}
+}
+:focus-visible{outline:2px solid #c8a96e;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .motion-section{opacity:1;transform:none}
+  .motion-media img,.motion-media video{transform:none;filter:none}
+}
