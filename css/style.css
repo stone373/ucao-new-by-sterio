@@ -47,7 +47,7 @@ body{opacity:1;transition:opacity .15s ease}body.page-leaving{opacity:0;pointer-
 .next-home .site-header{background:#f7f5ef}
 .next-home .announcement{letter-spacing:.13em}
 .next-hero{height:min(850px,calc(100svh - 105px));min-height:690px;position:relative;overflow:hidden;background:#0b1729;color:#fff;display:flex;align-items:center}
-.next-hero-photo{position:absolute;inset:0;background-image:url('https://www.ucaobenin.org/medias/images/6863a7eb89089_bebbb.jpg');background-position:center 46%;background-size:cover;transform:scale(1.035);animation:nextHeroDrift 22s ease-in-out infinite alternate}
+.next-hero-photo{position:absolute;inset:0;background-image:url('assets/images/campus-entree.jpg');background-position:center 46%;background-size:cover;transform:scale(1.035);animation:nextHeroDrift 22s ease-in-out infinite alternate}
 .next-hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,17,33,.91) 0%,rgba(7,17,33,.68) 43%,rgba(7,17,33,.08) 100%),linear-gradient(0deg,rgba(7,17,33,.52),transparent 48%)}
 .next-hero-top{position:absolute;top:35px;left:6%;right:6%;display:flex;justify-content:space-between;color:#e7e0d3;font-size:9px;letter-spacing:.18em;z-index:2}
 .next-hero-content{position:relative;z-index:2;margin-left:12%;max-width:690px;padding:50px 0}
