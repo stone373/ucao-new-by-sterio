@@ -175,3 +175,59 @@ body{opacity:1;transition:opacity .15s ease}body.page-leaving{opacity:0;pointer-
 .president-feature{padding-top:25px;padding-bottom:105px}
 .president-feature .inner-image img{object-fit:contain;background:#e9e6de;object-position:center}
 @media(max-width:700px){.brand-logo-img{width:40px;height:40px;flex-basis:40px}.president-feature{padding-top:10px;padding-bottom:70px}}
+
+
+/* UCAO NEXT — contenu institutionnel enrichi */
+.footer-short-links{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}.footer-short-links a{font-size:10px;color:#c4cbd4}
+.catalog-controls{display:flex;align-items:end;justify-content:space-between;gap:25px;margin:30px 0}.catalog-filters{display:flex;gap:8px;flex-wrap:wrap}
+.catalog-filter{border:1px solid #d7d1c6;background:transparent;color:var(--navy);padding:12px 17px;font:600 10px 'DM Sans',sans-serif;letter-spacing:.06em;cursor:pointer;transition:.25s}
+.catalog-filter:hover,.catalog-filter.is-active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.catalog-search{display:grid;gap:8px;min-width:min(360px,100%);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#7d8490}
+.catalog-search input{padding:14px 16px;border:1px solid #d9d5cc;background:#fff;min-width:280px;font:13px 'DM Sans',sans-serif;color:var(--navy);outline:none}
+.catalog-search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b58c5020}
+.catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.catalog-card{background:#fff;border:1px solid #e8e3da;box-shadow:0 8px 30px #101d3508;overflow:hidden;scroll-margin-top:110px}
+.catalog-card>img{width:100%;height:245px;object-fit:cover;display:block;background:#e7e3db}
+.catalog-card-body{padding:26px 28px 30px}.catalog-type,.service-eyebrow{display:block;font-size:9px;font-weight:700;letter-spacing:.15em;color:#a17e45}
+.catalog-card h3{font:500 27px/1.16 var(--serif);color:var(--navy);margin:12px 0}.catalog-card p{font-size:12px;line-height:1.8;color:#6a7280}
+.catalog-card details{border-top:1px solid #e9e5dc;margin-top:20px;padding-top:16px}.catalog-card summary{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--navy);cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.catalog-card summary:after{content:'+';font-size:18px;color:#a17e45}.catalog-card details[open] summary:after{content:'−'}
+.programme-level{padding-top:15px}.programme-level>b{font-size:11px;color:#a17e45}.programme-level ul{padding-left:18px;margin:10px 0 20px}
+.programme-level li{font-size:11px;line-height:1.8;color:#626c79;padding:2px 0}.catalog-note,.catalog-disclaimer{font-size:11px!important;line-height:1.7;color:#858b93!important}.catalog-disclaimer{margin-top:22px}.catalog-card[hidden]{display:none!important}
+.leadership-feature{display:grid;grid-template-columns:minmax(240px,.72fr) 1.4fr;gap:42px;align-items:center;background:#f2eee6;padding:35px;margin:30px 0}
+.leadership-feature img{width:100%;max-height:360px;object-fit:contain;background:#e3dfd6}.leadership-feature h3,.leadership-card h3{font:500 27px/1.2 var(--serif);color:var(--navy);margin:12px 0}
+.leadership-feature p,.leadership-card p{font-size:12px;line-height:1.8;color:#68717e}.leadership-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.leadership-card{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;border:1px solid #e8e3da;padding:17px}
+.leadership-card img{width:150px;height:150px;object-fit:cover;background:#e8e5de}
+.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:34px}.service-card{padding:28px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.035);min-height:260px}
+.service-card>span{font:500 13px var(--serif);color:var(--gold)}.service-card h3{font:500 26px var(--serif);color:#fff;margin:14px 0}
+.service-card p{font-size:12px;line-height:1.8;color:#c6ccd5}.service-contact{display:grid;gap:6px;border-top:1px solid #ffffff24;padding-top:16px;margin-top:18px}
+.service-contact b{font-size:11px;color:#f1e6d1}.service-contact a{font-size:11px;color:#cbb58c}
+.admission-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.admission-detail-card{padding:30px;background:#f4f0e8;border:1px solid #e9e2d5}
+.admission-detail-card h3{font:500 25px var(--serif);color:var(--navy);margin:0 0 16px}.admission-detail-card p,.admission-detail-card li{font-size:12px;line-height:1.8;color:#657080}
+.admission-detail-card ol{padding-left:20px}.admission-detail-card li{padding:5px 0}.admission-important{background:#e9e3d7}
+.fee-table-wrap{overflow-x:auto;margin:25px 0;background:#fff}.fee-table{border-collapse:collapse;min-width:740px;width:100%;font-size:11px;color:#384454}
+.fee-table th,.fee-table td{padding:15px 13px;text-align:center;border-bottom:1px solid #e9e6df}.fee-table th{background:#f1ede5;color:#243247;font-weight:700}
+.fee-table td{font-variant-numeric:tabular-nums}.fee-unit{font-size:10px;color:#c8cdd4}.fee-subtitle{font:500 24px var(--serif);color:#fff;margin:36px 0 5px}
+.extra-fees-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}.extra-fees-grid article{padding:19px;background:#ffffff12;border:1px solid #ffffff20}
+.extra-fees-grid b{display:block;color:var(--gold);font:500 23px var(--serif);margin-bottom:10px}.extra-fees-grid span{display:block;color:#d0d5dc;font-size:10px;line-height:1.7}
+.special-registration{display:flex;justify-content:space-between;align-items:center;gap:25px;background:#f1ede5;padding:25px 30px;margin-top:22px}
+.special-registration h3{font:500 25px var(--serif);color:var(--navy);margin:10px 0}.special-registration p{font-size:12px;line-height:1.7;color:#657080;max-width:650px}
+.news-archive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.news-archive-card{display:grid;grid-template-columns:42% 1fr;background:#fff;border:1px solid #e8e3da;overflow:hidden}
+.news-archive-card img{width:100%;height:100%;min-height:230px;object-fit:cover}.news-archive-card>div{padding:23px}
+.news-archive-card span{font-size:9px;color:#a17e45;letter-spacing:.1em;font-weight:700}.news-archive-card h3{font:500 22px/1.2 var(--serif);color:var(--navy);margin:10px 0}
+.news-archive-card p{font-size:11px;line-height:1.7;color:#6b7481}.news-archive-card a{font-size:10px;font-weight:700;color:#99733b}
+.resource-feature{display:grid;grid-template-columns:minmax(230px,.75fr) 1.25fr;gap:45px;align-items:center;padding:30px;background:#f2eee6}
+.resource-feature h3{font:500 29px var(--serif);color:var(--navy);margin:12px 0}.resource-feature p{font-size:12px;line-height:1.8;color:#657080;margin:0 0 22px}
+.resource-cover{min-height:300px;padding:28px;background:linear-gradient(145deg,#152744,#253c5c);color:#f6f0e2;display:flex;flex-direction:column;justify-content:space-between;box-shadow:10px 10px 0 #d9c9a9}
+.resource-cover>span,.resource-cover small{font-size:9px;letter-spacing:.15em}.resource-cover strong{font:500 42px/1.1 var(--serif);letter-spacing:-.03em}.resource-cover strong em{color:var(--gold);font-weight:500}
+.resource-cover-library{background:linear-gradient(145deg,#586454,#263b33)}.resource-note{border-left:3px solid var(--gold);padding:18px 22px;margin-top:30px;background:#f8f6f1}
+.resource-note b{font:500 20px var(--serif);color:var(--navy)}.resource-note p{font-size:11px;line-height:1.7;color:#66707b;margin-bottom:0}
+.portal-grid,.mail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.portal-card{padding:28px;border:1px solid #e8e3da;background:#f7f4ee;min-height:245px;display:flex;flex-direction:column;align-items:flex-start}
+.portal-card>span,.mail-grid article>span{font-size:9px;letter-spacing:.14em;color:#a17e45;font-weight:700}.portal-card h3,.mail-grid h3{font:500 25px var(--serif);color:var(--navy);margin:15px 0 8px}
+.portal-card p,.mail-grid p{font-size:11px;line-height:1.7;color:#68717d}.portal-card a,.mail-grid a{margin-top:auto;padding-top:12px;font-size:11px;font-weight:700;color:#9b7740}
+.mail-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:30px}.mail-grid article{padding:26px;border:1px solid #ffffff25;background:#ffffff08}.mail-grid h3{color:#fff}.mail-grid p{color:#c6ccd5}
+@media(max-width:900px){.catalog-grid,.news-archive-grid{grid-template-columns:1fr}.extra-fees-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.leadership-grid{grid-template-columns:1fr}.catalog-controls{align-items:stretch;flex-direction:column}.catalog-search input{width:100%;min-width:0}.portal-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.admission-detail-grid,.service-grid,.portal-grid,.mail-grid{grid-template-columns:1fr}.leadership-feature,.resource-feature{grid-template-columns:1fr;gap:25px;padding:22px}.leadership-feature img{max-height:260px}
+.leadership-card{grid-template-columns:95px 1fr;padding:12px;gap:13px}.leadership-card img{width:95px;height:110px}.leadership-card h3{font-size:21px}
+.extra-fees-grid{grid-template-columns:1fr 1fr}.news-archive-card{grid-template-columns:1fr}.news-archive-card img{height:180px;min-height:0}.special-registration{align-items:flex-start;flex-direction:column}.resource-cover{min-height:230px}.catalog-card>img{height:190px}.catalog-card-body{padding:20px}.fee-table th,.fee-table td{padding:12px 9px}.footer-short-links{justify-content:flex-start}}
