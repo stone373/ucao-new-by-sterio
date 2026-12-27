@@ -139,16 +139,21 @@
   const programmeSearch = document.querySelector('#programme-search');
   const programmeCards = [...document.querySelectorAll('[data-program-card]')];
   const schoolFilters = [...document.querySelectorAll('[data-school-filter]')];
+  const catalogueEmpty = document.querySelector('#catalog-empty');
+  const resetCatalogue = document.querySelector('#reset-catalogue');
   if (programmeCards.length) {
     let activeKind = 'all';
     const normalize = value => (value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
     const refreshCatalogue = () => {
       const term = normalize(programmeSearch ? programmeSearch.value : '');
+      let visibleCount = 0;
       programmeCards.forEach(card => {
         const matchesKind = activeKind === 'all' || card.dataset.kind === activeKind;
         const matchesText = !term || normalize(card.textContent).includes(term);
         card.hidden = !(matchesKind && matchesText);
+        if (!card.hidden) visibleCount += 1;
       });
+      if (catalogueEmpty) catalogueEmpty.hidden = visibleCount > 0;
     };
     schoolFilters.forEach(button => button.addEventListener('click', () => {
       activeKind = button.dataset.schoolFilter || 'all';
@@ -160,6 +165,16 @@
       refreshCatalogue();
     }));
     if (programmeSearch) programmeSearch.addEventListener('input', refreshCatalogue);
+    if (resetCatalogue) resetCatalogue.addEventListener('click', () => {
+      if (programmeSearch) programmeSearch.value = '';
+      activeKind = 'all';
+      schoolFilters.forEach(item => {
+        const selected = item.dataset.schoolFilter === 'all';
+        item.classList.toggle('is-active', selected);
+        item.setAttribute('aria-pressed', String(selected));
+      });
+      refreshCatalogue();
+    });
   }
 
 })();
