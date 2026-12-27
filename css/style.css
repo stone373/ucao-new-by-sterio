@@ -355,3 +355,17 @@ body.menu-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.mega-menu,.mega-menu-link,.mega-menu-close,.mega-submenu{transition:none!important}}
 
 @media(min-width:801px){.mega-menu-body:has(.mega-menu-parent:hover) .mega-menu-aside,.mega-menu-body:has(.mega-menu-parent.is-expanded) .mega-menu-aside{opacity:0;pointer-events:none}}
+
+/* Contacts directs — Faculté de Droit et d'Économie */
+.faculty-contacts{margin-top:12px!important;padding:15px 0 0!important;border-top:1px solid #e9e5dc}
+.faculty-contact-list{display:grid;gap:0;margin-top:10px;border:1px solid #e9e5dc;border-radius:12px;overflow:hidden}
+.faculty-contact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 15px;border-bottom:1px solid #eee9e1}
+.faculty-contact:last-of-type{border-bottom:0}
+.faculty-contact>div{display:grid;gap:5px}
+.faculty-contact>div span{font:700 9px 'DM Sans',sans-serif;letter-spacing:.1em;color:#a17e45}
+.faculty-contact>div b{font:600 12px 'DM Sans',sans-serif;color:#14233d}
+.faculty-contact>a{font:600 11px 'DM Sans',sans-serif;color:#14233d;text-decoration:none;white-space:nowrap}
+.faculty-contact>a span{display:inline-block;margin-left:5px;color:#a17e45;font-size:9px}
+.faculty-contact>a:hover{color:#a17e45}
+.faculty-contact-list>.catalog-note{padding:10px 14px;margin:0;background:#f8f6f1}
+@media(max-width:520px){.faculty-contact{grid-template-columns:1fr;gap:8px}.faculty-contact>a{white-space:normal}}
