@@ -134,4 +134,32 @@
     });
   }
 
+
+  // Catalogue interactif des écoles, facultés et filières.
+  const programmeSearch = document.querySelector('#programme-search');
+  const programmeCards = [...document.querySelectorAll('[data-program-card]')];
+  const schoolFilters = [...document.querySelectorAll('[data-school-filter]')];
+  if (programmeCards.length) {
+    let activeKind = 'all';
+    const normalize = value => (value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const refreshCatalogue = () => {
+      const term = normalize(programmeSearch ? programmeSearch.value : '');
+      programmeCards.forEach(card => {
+        const matchesKind = activeKind === 'all' || card.dataset.kind === activeKind;
+        const matchesText = !term || normalize(card.textContent).includes(term);
+        card.hidden = !(matchesKind && matchesText);
+      });
+    };
+    schoolFilters.forEach(button => button.addEventListener('click', () => {
+      activeKind = button.dataset.schoolFilter || 'all';
+      schoolFilters.forEach(item => {
+        const selected = item === button;
+        item.classList.toggle('is-active', selected);
+        item.setAttribute('aria-pressed', String(selected));
+      });
+      refreshCatalogue();
+    }));
+    if (programmeSearch) programmeSearch.addEventListener('input', refreshCatalogue);
+  }
+
 })();
