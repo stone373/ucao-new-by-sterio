@@ -282,3 +282,25 @@ body{opacity:1;transition:opacity .15s ease}body.page-leaving{opacity:0;pointer-
 .catalog-action-secondary:hover{background:#f3eee5;border-color:#b58b4c}
 .catalog-action span{font-size:14px;color:#d7b778}
 @media(max-width:520px){.catalog-card-actions{display:grid;grid-template-columns:1fr}.catalog-action{width:100%}.catalog-card summary{font-size:11px;padding:13px}}
+
+
+/* Accueil — nouvelle composition de l’en-tête visuel */
+.next-home .next-hero{position:relative;display:block;height:min(900px,calc(100svh - 100px));min-height:760px;overflow:hidden;background:#091426}
+.next-home .next-hero-photo{position:absolute;inset:0;background-image:url('https://www.ucaobenin.org/medias/images/6863a7eb89089_bebbb.jpg'),url('../assets/images/campus-entree.jpg');background-position:center 44%;background-size:cover;background-repeat:no-repeat;transform:scale(1.015);filter:none;animation:heroPhotoReveal 1.2s ease-out both}
+.next-home .next-hero-overlay{background:linear-gradient(90deg,rgba(5,14,27,.18) 0%,rgba(5,14,27,.08) 48%,rgba(5,14,27,.04) 100%),linear-gradient(0deg,rgba(5,14,27,.94) 0%,rgba(5,14,27,.73) 28%,rgba(5,14,27,.12) 73%,rgba(5,14,27,.24) 100%)}
+.next-home .next-hero-top{top:34px;left:6%;right:6%;padding-bottom:17px;border-bottom:1px solid rgba(255,255,255,.3);font-size:9px;letter-spacing:.2em}
+.next-home .next-hero-content{position:absolute;left:7%;right:7%;bottom:112px;margin:0;padding:0;max-width:850px;animation:heroTextRise .9s .15s both}
+.next-home .next-anniversary{margin:0 0 22px;padding:8px 16px 8px 10px;background:rgba(7,18,33,.22);border-color:rgba(232,207,160,.72);backdrop-filter:none}
+.next-home .next-anniversary>span{font-size:48px}
+.next-home .next-kicker{margin-bottom:13px;letter-spacing:.26em}
+.next-home .next-hero h1{font-size:clamp(68px,8.8vw,124px);line-height:.9;max-width:900px;text-shadow:0 4px 28px rgba(0,0,0,.18)}
+.next-home .next-hero-description{max-width:540px;margin:19px 0 22px;font-size:14px;color:rgba(255,255,255,.88)}
+.next-home .next-hero-actions{gap:25px}
+.next-home .next-hero-footer{left:7%;bottom:38px}
+.next-home .next-scroll{right:7%;bottom:38px}
+.next-home .next-hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#d8b879,rgba(216,184,121,0));z-index:3;transform-origin:left;animation:heroLine 1.2s .4s both}
+@keyframes heroPhotoReveal{from{transform:scale(1.07);opacity:.65}to{transform:scale(1.015);opacity:1}}
+@keyframes heroTextRise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:700px){.next-home .next-hero{height:calc(100svh - 90px);min-height:700px}.next-home .next-hero-photo{background-position:58% center}.next-home .next-hero-top{top:22px;left:6%;right:6%;font-size:7px;letter-spacing:.12em}.next-home .next-hero-content{left:7%;right:7%;bottom:105px}.next-home .next-anniversary{margin-bottom:18px}.next-home .next-anniversary>span{font-size:39px}.next-home .next-hero h1{font-size:clamp(58px,13vw,82px)}.next-home .next-hero-description{font-size:12px;line-height:1.65}.next-home .next-hero-actions{align-items:flex-start;flex-direction:column;gap:14px}.next-home .next-hero-footer{left:7%;bottom:28px}.next-home .next-scroll{right:7%;bottom:28px;font-size:7px}}
+@media(prefers-reduced-motion:reduce){.next-home .next-hero-photo,.next-home .next-hero-content,.next-home .next-hero:after{animation:none!important}}
