@@ -9,11 +9,13 @@
     menuButton.addEventListener('click', () => {
       const open = nav.classList.toggle('open');
       menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
       menuButton.textContent = open ? '×' : '☰';
     });
     nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
       nav.classList.remove('open');
       menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Ouvrir le menu');
       menuButton.textContent = '☰';
     }));
   }
@@ -91,7 +93,17 @@
     launcher.addEventListener('click', () => toggleAssistant(!panel.classList.contains('open')));
   }
   if (closer) closer.addEventListener('click', () => toggleAssistant(false));
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') toggleAssistant(false); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      toggleAssistant(false);
+      if (nav && menuButton) {
+        nav.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Ouvrir le menu');
+        menuButton.textContent = '☰';
+      }
+    }
+  });
 
   // Parallaxe légère des bannières intérieures, uniquement si l'utilisateur
   // n'a pas demandé une réduction des animations.
