@@ -92,4 +92,46 @@
   }
   if (closer) closer.addEventListener('click', () => toggleAssistant(false));
   document.addEventListener('keydown', event => { if (event.key === 'Escape') toggleAssistant(false); });
+
+  // Parallaxe légère des bannières intérieures, uniquement si l'utilisateur
+  // n'a pas demandé une réduction des animations.
+  const innerHero = document.querySelector('.inner-hero');
+  const innerHeroMedia = document.querySelector('.inner-hero-media');
+  if (innerHero && innerHeroMedia && !reduceMotion) {
+    let heroFrame = false;
+    const moveHero = () => {
+      const rect = innerHero.getBoundingClientRect();
+      const progress = Math.max(-1, Math.min(1, -rect.top / Math.max(rect.height, 1)));
+      innerHeroMedia.style.transform = 'scale(1.08) translate3d(0,' + (progress * 22) + 'px,0)';
+      heroFrame = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!heroFrame) { window.requestAnimationFrame(moveHero); heroFrame = true; }
+    }, { passive: true });
+    if (finePointer) {
+      innerHero.addEventListener('pointermove', event => {
+        const rect = innerHero.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - .5;
+        const y = (event.clientY - rect.top) / rect.height - .5;
+        innerHeroMedia.style.transform = 'scale(1.08) translate3d(' + (x * -10) + 'px,' + (y * -7) + 'px,0)';
+      });
+      innerHero.addEventListener('pointerleave', moveHero);
+    }
+  }
+
+  // Le formulaire prépare un email dans le logiciel de messagerie du visiteur.
+  // Aucune donnée n'est prétendument envoyée à un serveur.
+  const contactForm = document.querySelector('#contact-form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const data = new FormData(contactForm);
+      const subject = encodeURIComponent('[UCAO NEXT] ' + data.get('subject'));
+      const body = encodeURIComponent('Nom : ' + data.get('name') + '\nEmail : ' + data.get('email') + '\n\n' + data.get('message'));
+      const status = document.querySelector('#form-status');
+      if (status) status.textContent = 'Votre application email va s’ouvrir avec le message préparé.';
+      window.location.href = 'mailto:contact@ucaobenin.org?subject=' + subject + '&body=' + body;
+    });
+  }
+
 })();
