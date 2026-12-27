@@ -369,3 +369,6 @@ body.menu-open{overflow:hidden}
 .faculty-contact>a:hover{color:#a17e45}
 .faculty-contact-list>.catalog-note{padding:10px 14px;margin:0;background:#f8f6f1}
 @media(max-width:520px){.faculty-contact{grid-template-columns:1fr;gap:8px}.faculty-contact>a{white-space:normal}}
+
+.faculty-contact-unavailable{font:500 10px 'DM Sans',sans-serif;color:#858b93;text-align:right;max-width:190px}
+@media(max-width:520px){.faculty-contact-unavailable{text-align:left;max-width:none}}
