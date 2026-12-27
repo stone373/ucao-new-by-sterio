@@ -260,3 +260,25 @@ body{opacity:1;transition:opacity .15s ease}body.page-leaving{opacity:0;pointer-
 .next-home .next-hero-description{margin:19px 0 23px}
 .next-home .next-hero-photo{background-position:center 42%;background-size:cover}
 @media(max-width:700px){.next-home .next-hero{height:calc(100svh - 100px);min-height:660px}.next-home .next-hero-content{margin:0 7% 12%;padding:20px 0}.next-home .next-hero-top{top:22px;left:7%;right:7%;font-size:7px}.next-home .next-hero h1{font-size:clamp(55px,13vw,78px)}}
+
+
+/* Catalogue — commandes de filières et actions par établissement */
+.catalog-card details{margin-top:22px;padding-top:17px;border-top:1px solid #e6dfd2}
+.catalog-card summary{position:relative;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:16px 17px;border:1px solid #d8c6a4;background:linear-gradient(110deg,#f5f0e6,#fff);color:#172641;font-size:12px;font-weight:700;letter-spacing:.025em;line-height:1.4;transition:background .25s,border-color .25s,transform .25s;list-style:none;cursor:pointer}
+.catalog-card summary::-webkit-details-marker{display:none}
+.catalog-card summary:hover{background:#eee5d5;border-color:#b58b4c;transform:translateY(-1px)}
+.catalog-summary-icon{width:30px;height:30px;min-width:30px;border-radius:50%;display:grid;place-items:center;background:#14233d;color:#fff;position:relative;transition:transform .25s,background .25s}
+.catalog-summary-icon:before,.catalog-summary-icon:after{content:"";position:absolute;width:11px;height:1.5px;background:currentColor;border-radius:2px}
+.catalog-summary-icon:after{transform:rotate(90deg);transition:transform .25s}
+.catalog-card details[open] .catalog-summary-icon{background:#b18a4c;transform:rotate(180deg)}
+.catalog-card details[open] .catalog-summary-icon:after{transform:rotate(0)}
+.catalog-card summary:after{content:none!important}
+.catalog-card-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.catalog-action{min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:11px 14px;text-decoration:none;font:700 10px 'DM Sans',sans-serif;letter-spacing:.015em;transition:transform .2s,background .2s,border-color .2s}
+.catalog-action:hover{transform:translateY(-2px)}
+.catalog-action-primary{background:#14233d;color:#fff;border:1px solid #14233d}
+.catalog-action-primary:hover{background:#263d60;border-color:#263d60}
+.catalog-action-secondary{background:#fff;color:#14233d;border:1px solid #d8d1c5}
+.catalog-action-secondary:hover{background:#f3eee5;border-color:#b58b4c}
+.catalog-action span{font-size:14px;color:#d7b778}
+@media(max-width:520px){.catalog-card-actions{display:grid;grid-template-columns:1fr}.catalog-action{width:100%}.catalog-card summary{font-size:11px;padding:13px}}
