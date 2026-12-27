@@ -198,4 +198,53 @@
     });
   }
 
+
+  // Motion layer: section transitions, media reveals and restrained card response.
+  // It enhances existing .reveal effects without replacing page structure.
+  const motionTargets = [...document.querySelectorAll('main section, .content-section, .editorial-section')]
+    .filter(el => !el.classList.contains('hero') && !el.classList.contains('inner-hero'));
+  const mediaTargets = [...document.querySelectorAll('main img, main video, .inner-hero-media')];
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const motionObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        motionObserver.unobserve(entry.target);
+      }
+    }), {threshold: 0.12, rootMargin: '0px 0px -28px 0px'});
+    motionTargets.forEach(el => {
+      if (!el.classList.contains('reveal')) el.classList.add('motion-section');
+      motionObserver.observe(el);
+    });
+    mediaTargets.forEach(el => {
+      const wrapper = el.matches('.inner-hero-media') ? el : el.closest('figure,.image-wrap,.media-frame,.card-image') || el.parentElement;
+      if (wrapper && wrapper !== document.body) {
+        wrapper.classList.add('motion-media');
+        motionObserver.observe(wrapper);
+      }
+    });
+  } else {
+    motionTargets.forEach(el => el.classList.add('is-visible'));
+    mediaTargets.forEach(el => (el.closest('figure,.image-wrap,.media-frame,.card-image') || el.parentElement)?.classList.add('is-visible'));
+  }
+
+  // Native lazy-loading and async decoding for non-critical photographs.
+  document.querySelectorAll('img').forEach(img => {
+    const critical = img.closest('.hero,.inner-hero') || img.classList.contains('brand-logo-img');
+    if (!critical && !img.hasAttribute('loading')) img.loading = 'lazy';
+    if (!img.hasAttribute('decoding')) img.decoding = 'async';
+  });
+
+  // Gentle pointer depth on cards; disabled on touch and reduced-motion devices.
+  if (finePointer && !reduceMotion) {
+    document.querySelectorAll('.programme-card,.service-card,.news-card,.faculty-card').forEach(card => {
+      card.addEventListener('pointermove', event => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - .5;
+        const y = (event.clientY - rect.top) / rect.height - .5;
+        card.style.transform = 'perspective(900px) rotateX(' + (-y * 1.8) + 'deg) rotateY(' + (x * 1.8) + 'deg) translateY(-3px)';
+      });
+      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+    });
+  }
+
 })();
