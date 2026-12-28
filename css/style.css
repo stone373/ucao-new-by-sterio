@@ -542,3 +542,18 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 @media(max-width:980px){.student-story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.news-archive-grid{grid-template-columns:1fr}.news-archive-card{grid-template-columns:38% 1fr}.news-archive-card img{min-height:200px}.student-story-grid{grid-template-columns:1fr}.student-story-photo{height:220px}}
 @media(max-width:520px){.news-archive-card{grid-template-columns:1fr}.news-archive-card img{height:210px;min-height:0}.news-archive-card>div{padding:18px}}
+
+
+/* Correctif d'affichage : aucun contenu ne doit rester caché si le script
+   d'animation ou l'IntersectionObserver ne se charge pas sur mobile. */
+.reveal{opacity:1!important;transform:none!important;visibility:visible!important}
+.inner-hero{display:flex!important;min-height:590px;background-color:#0b1729!important}
+.inner-hero-media{display:block!important;min-height:100%;z-index:0}
+.inner-hero-shade{display:block!important;z-index:1}
+.inner-hero-content,.inner-hero-index{visibility:visible!important;opacity:1!important}
+.news-archive-grid,.student-story-grid,.life-grid{display:grid!important;visibility:visible!important;opacity:1!important}
+.news-archive-card,.student-story-card,.life-card{visibility:visible!important}
+@media(max-width:760px){
+ .inner-hero{min-height:590px!important;height:auto!important}
+ .inner-hero-content{margin-left:7%!important;margin-right:7%!important;padding:85px 0!important}
+}
