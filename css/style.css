@@ -557,3 +557,28 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
  .inner-hero{min-height:590px!important;height:auto!important}
  .inner-hero-content{margin-left:7%!important;margin-right:7%!important;padding:85px 0!important}
 }
+
+
+/* Affichage prioritaire des pages éditoriales : aucun effet d'entrée ne masque le contenu */
+body.inner-page main,
+body.inner-page main section,
+body.inner-page main section *,
+body.inner-page main article,
+body.inner-page main article *{
+  opacity:1!important;
+  visibility:visible!important;
+}
+body.inner-page main{display:block!important;min-height:60vh!important}
+body.inner-page main>.inner-hero{display:flex!important;min-height:590px!important;height:auto!important;position:relative!important}
+body.inner-page main>.inner-section,
+body.inner-page main>.inner-note,
+body.inner-page main>.inner-dark,
+body.inner-page main>.inner-cta{display:block!important;position:relative!important}
+body.inner-page .inner-hero-media{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+body.inner-page .inner-hero-content{position:relative!important;z-index:4!important;display:block!important}
+body.inner-page .news-archive-grid,
+body.inner-page .student-story-grid,
+body.inner-page .life-grid{display:grid!important;opacity:1!important;visibility:visible!important}
+body.inner-page .news-archive-card,
+body.inner-page .student-story-card,
+body.inner-page .life-card{display:flex!important;opacity:1!important;visibility:visible!important}
